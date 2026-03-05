@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growth Consultant & Media Buyer Portfolio</title>
+    <style>
+        /* Color & Font Settings */
+        :root {
+            --primary: #6366f1;   /* Indigo */
+            --secondary: #a855f7; /* Purple */
+            --bg: #0f172a;        /* Dark Slate */
+            --card-bg: #1e293b;   /* Card Background */
+            --text: #f8fafc;      /* White Text */
+            --text-gray: #94a3b8; /* Gray Text */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header & Profile Pic */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at top right, #1e1b4b, transparent 40%),
+                        radial-gradient(circle at bottom left, #312e81, transparent 40%);
+            padding: 20px;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+            margin-bottom: 25px;
+            transition: transform 0.3s;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(99, 102, 241, 0.8);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: -50px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 250px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        /* Projects Section */
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .project-img {
+            height: 200px;
+            background-color: #334155;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            color: var(--text);
+            text-transform: uppercase;
+        }
+
+        .project-info p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .metrics {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-bottom: 3px;
+        }
+
+        .metric strong {
+            color: #4ade80; /* Green for numbers */
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(to top, #0f172a, #1e1b4b);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .stats { flex-direction: column; align-items: center; margin-top: 30px;}
+            .stat-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hero-content">
+            <img src="linkedinafter.png" alt="My Profile" class="profile-pic">
+            
+            <h1>Hi, I'm [Your Name]</h1>
+            <p>Growth Consultant & Senior Media Buyer<br>Scaling Brands through Performance Marketing & High ROI Funnels.</p>
+            
+            <a href="#projects" class="btn">View My Work & Results 👇</a>
+        </div>
+    </header>
+
+    <div class="section stats">
+        <div class="stat-card">
+            <h3>+5M EGP</h3>
+            <p>Total Ad Spend Managed</p>
+        </div>
+        <div class="stat-card">
+            <h3>4.8x</h3>
+            <p>Average ROAS</p>
+        </div>
+        <div class="stat-card">
+            <h3>+25</h3>
+            <p>Brands Scaled</p>
+        </div>
+    </div>
+
+    <section id="projects" class="section">
+        <h2 class="section-title">Selected Case Studies</h2>
+        
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?auto=format&fit=crop&w=500');"></div>
+                
+                <div class="project-info">
+                    <h3>Saudi Confectionery & Gifting Brand</h3>
+                    <p>Comprehensive strategy and campaign results overview (TikTok, Snapchat & Google Ads).</p>
+                    <div class="metrics">
+                        <div class="metric"><span>ROAS</span><strong>5.2x</strong></div>
+                        <div class="metric"><span>Sales</span><strong>1.2K+</strong></div>
+                        <div class="metric"><span>nCAC</span><strong>$3.5</strong></div>
+                    </div>
+                    
+                    <a href="saudi-brand.html" class="btn" style="text-align: center; width: 100%;">View Full Case Study ➡️</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500');"></div>
+                <div class="project-info">
+                    <h3>Cosmetics Brand Scaling</h3>
+                    <p>Aggressive scaling campaign, tripling the budget while maintaining a profitable CPA.</p>
+                    <div class="metrics">
+                        <div class="metric"><span>ROAS</span><strong>4.1x</strong></div>
+                        <div class="metric"><span>Spend</span><strong>80K</strong></div>
+                        <div class="metric"><span>Profit</span><strong>320K</strong></div>
+                    </div>
+                    <a href="#" class="btn" style="text-align: center; width: 100%; opacity: 0.5; background: gray; cursor: not-allowed;">Coming Soon</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500');"></div>
+                <div class="project-info">
+                    <h3>High-Ticket Real Estate</h3>
+                    <p>Generated Qualified Leads for a luxury project with advanced funnel filtering.</p>
+                    <div class="metrics">
+                        <div class="metric"><span>CPL</span><strong>$5</strong></div>
+                        <div class="metric"><span>Leads</span><strong>350</strong></div>
+                        <div class="metric"><span>Close Rate</span><strong>8%</strong></div>
+                    </div>
+                    <a href="#" class="btn" style="text-align: center; width: 100%; opacity: 0.5; background: gray; cursor: not-allowed;">Coming Soon</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <section class="final-cta" style="text-align: center; padding: 100px 20px; background: linear-gradient(180deg, var(--bg) 0%, #0b1120 100%);">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: var(--text);">Ready to Scale Your Revenue?</h2>
+        
+        <p style="margin-bottom: 40px; font-size: 1.15rem; color: var(--text-gray); max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.8;">
+            I partner with a select few DTC brands each month to ensure maximum ROI and hands-on scaling.<br>
+            <span style="color: var(--accent); font-weight: 600;">Currently accepting 2 new clients.</span>
+        </p>
+        
+        <a href="https://wa.me/201501208334" target="_blank" class="btn-main" style="padding: 18px 60px; font-size: 1.1rem;">Book a Discovery Call</a>
+        
+        <p style="margin-top: 15px; font-size: 0.9rem; color: #64748b;">15-minute strategy session. No pressure, no strings attached.</p>
+    </section>
+
+    <footer style="background: #090e1a; padding: 60px 20px 40px; border-top: 1px solid rgba(255,255,255,0.05);">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 30px;">
+            
+            <div style="text-align: left; max-width: 400px;">
+                <h3 style="color: var(--text); font-size: 1.5rem; margin-bottom: 10px; letter-spacing: -0.5px;">Ahmed Khalid.</h3>
+                <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
+                    Translating ad spend into net profit. Scaling global DTC brands through advanced media buying and retention systems.
+                </p>
+                <div style="color: #64748b; font-size: 0.9rem; font-weight: 500;">
+                    📍 Based in Egypt. Scaling Brands Globally.
+                </div>
+            </div>
+
+            <div style="text-align: left; min-width: 200px;">
+                <h4 style="color: var(--text); font-size: 1.1rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">Direct Contact</h4>
+                
+                <a href="mailto:your-email@example.com" style="display: block; color: var(--text-gray); text-decoration: none; margin-bottom: 10px; font-size: 1rem; transition: color 0.3s ease;">
+                    <span style="margin-right: 8px;">✉️</span> ahmed@yourdomain.com
+                </a>
+                
+                <a href="https://www.linkedin.com/in/ahmed-khalid-abdul-sattar" target="_blank" style="display: block; color: var(--text-gray); text-decoration: none; margin-bottom: 10px; font-size: 1rem; transition: color 0.3s ease;">
+                    <span style="margin-right: 8px;">🔗</span> LinkedIn Profile
+                </a>
+                
+                <a href="https://wa.me/201501208334" target="_blank" style="display: block; color: var(--text-gray); text-decoration: none; font-size: 1rem; transition: color 0.3s ease;">
+                    <span style="margin-right: 8px;">💬</span> WhatsApp Direct
+                </a>
+            </div>
+            
+        </div>
+
+        <div style="max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: #475569; font-size: 0.85rem;">
+            © 2026 Ahmed Khalid. All rights reserved.
+        </div>
+    </footer>
+    </footer>
+
+</body>
+</html>
